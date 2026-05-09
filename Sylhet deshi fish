@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sylhet Deshi Fish</title>
+<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<header>
+<h1>🐟 Sylhet Deshi Fish</h1>
+<p>Fresh Fish Delivery</p>
+</header>
+
+<div class="container" id="fishList"></div>
+
+<div class="orderBox">
+<h2>Place Order</h2>
+
+<input id="name" placeholder="Your Name">
+<input id="phone" placeholder="Phone Number">
+<input id="address" placeholder="Address">
+
+<select id="payment">
+<option>bKash</option>
+<option>Nagad</option>
+<option>Cash on Delivery</option>
+</select>
+
+<button onclick="order()">Order via WhatsApp</button>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>.
+body{
+font-family:Arial;
+margin:0;
+background:#f4f4f4;
+}
+
+header{
+background:#0a8f3c;
+color:white;
+text-align:center;
+padding:15px;
+}
+
+.container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.card{
+background:white;
+margin:10px;
+padding:15px;
+width:250px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 0 10px gray;
+}
+
+input,select{
+width:90%;
+padding:8px;
+margin:5px;
+}
+
+button{
+background:#25D366;
+color:white;
+border:none;
+padding:10px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.orderBox{
+background:white;
+margin:15px;
+padding:15px;
+border-radius:10px;
+text-align:center;
+}
+let fishes = [
+{name:"Rui Fish", price:450},
+{name:"Katla Fish", price:500},
+{name:"Hilsha Fish", price:1200}
+];
+
+let html = "";
+
+fishes.forEach(f=>{
+html += `
+<div class="card">
+<h3>${f.name}</h3>
+<p>${f.price} ৳ / KG</p>
+</div>
+`;
+});
+
+document.getElementById("fishList").innerHTML = html;
+
+function order(){
+
+let name = document.getElementById("name").value;
+let phone = document.getElementById("phone").value;
+let address = document.getElementById("address").value;
+let payment = document.getElementById("payment").value;
+
+let msg =
+"🐟 Sylhet Deshi Fish Order%0A"+
+"Name: "+name+"%0A"+
+"Phone: "+phone+"%0A"+
+"Address: "+address+"%0A"+
+"Payment: "+payment;
+
+window.open("https://wa.me/8801324988819?text="+msg);
+
+}
